@@ -1,0 +1,35 @@
+
+version: 2
+
+sources:
+  - name: raw_data
+    description: "Raw source tables"
+    database: SNOWFLAKE_LEARNING_DB
+    schema: dbt
+    tables:
+      - name: customers
+        description: "Raw customers table"
+        config:
+          loaded_at_field: updated_at
+          freshness:
+            warn_after: {count: 1, period: day}
+            error_after: {count: 2, period: day}
+
+models:
+  - name: my_first_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: customer_id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
+
+  - name: my_second_dbt_model
+    description: "A starter dbt model"
+    columns:
+      - name: customer_id
+        description: "The primary key for this table"
+        data_tests:
+          - unique
+          - not_null
